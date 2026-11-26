@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PelukKata ✨ | Ruang Curhat Aman & Tanpa Menghakimi Siswa Asrama</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Safe Space Banner -->
+    <div class="safe-banner">
+        🌈 <strong>Safe Space Asrama:</strong> Ceritamu aman di sini. Semua balasan dikurasi agar hangat, suportif, dan bebas penghakiman! 🤍
+    </div>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">
+                <span class="logo-bubble">🧸</span>
+                <span class="logo-text">PelukKata<span class="dot">.</span></span>
+            </a>
+
+            <div class="search-bar">
+                <i data-lucide="search" class="search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Cari cerita tentang rindu rumah, tugas, teman sekamar...">
+            </div>
+
+            <nav class="nav-actions">
+                <button class="btn btn-soft" onclick="openGuidelinesModal()" title="Aturan Safe Space">
+                    <i data-lucide="shield-heart"></i> <span>Aturan Aman</span>
+                </button>
+                <div id="authArea">
+                    <button class="btn btn-outline-primary" onclick="openAuthModal('login')">
+                        <i data-lucide="log-in"></i> <span>Masuk / Daftar</span>
+                    </button>
+                </div>
+                <button class="btn btn-primary" onclick="openStoryModal()">
+                    <i data-lucide="pen-line"></i> <span>Tulis Curhat</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="pill-tag">✨ Teman Bercerita Anak Asrama</span>
+                <h1>Lagi Capek, Kangen Rumah, atau Overthinking? Cerita Sini Yuk!</h1>
+                <p>Platform curhat khusus siswa-siswi asrama. Bisa bercerita sambil menjaga privasi, memberi pelukan virtual, dan mengirim nasihat hangat tanpa menghakimi.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary btn-lg" onclick="openStoryModal()">
+                        💌 Mulai Curhat
+                    </button>
+                    <a href="#dinding-cerita" class="btn btn-secondary btn-lg">
+                        Baca & Beri Dukungan
+                    </a>
+                </div>
+                <div class="mood-quick-bar">
+                    <span>Gimana perasaanmu hari ini?</span>
+                    <div class="mood-chips">
+                        <button class="mood-chip" onclick="quickMood('🥺 Kangen Rumah')">🥺 Kangen Rumah</button>
+                        <button class="mood-chip" onclick="quickMood('📚 Capek Belajar')">📚 Capek Belajar</button>
+                        <button class="mood-chip" onclick="quickMood('🌧️ Lagi Sedih')">🌧️ Lagi Sedih</button>
+                        <button class="mood-chip" onclick="quickMood('🌱 Butuh Semangat')">🌱 Butuh Semangat</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="floating-note note-1">
+                    <span class="note-emoji">💌</span>
+                    <div>
+                        <strong>Teman Asrama</strong>
+                        <p>"Makasih ya yang udah semangatin aku malam ini, jadi lega banget!"</p>
+                    </div>
+                </div>
+                <div class="pastel-blob">
+                    <div class="blob-inner">
+                        <span class="blob-emojis">🧸🌈☁️</span>
+                        <h3>100% Tanpa Menghakimi</h3>
+                        <p>Dengarkan dengan empati, balas dengan hati</p>
+                    </div>
+                </div>
+                <div class="floating-note note-2">
+                    <span class="note-emoji">🤗</span>
+                    <div>
+                        <strong>Pelukan Virtual</strong>
+                        <p>"Kamu hebat udah bertahan sejauh ini!"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Filter -->
+    <section id="dinding-cerita" class="feed-section container">
+        <div class="section-header">
+            <h2>🌈 Dinding Cerita & Dukungan</h2>
+            <p>Pilih topik cerita untuk membaca atau memberi nasihat yang hangat</p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="category-pills" id="categoryPills">
+                <button class="cat-btn active" data-category="all">✨ Semua Cerita</button>
+                <button class="cat-btn" data-category="homesick">🏡 Rindu Rumah (Homesick)</button>
+                <button class="cat-btn" data-category="akademik">📚 Tekanan Belajar</button>
+                <button class="cat-btn" data-category="pertemanan">🤝 Pertemanan & Sekamar</button>
+                <button class="cat-btn" data-category="selflove">🌷 Pengembangan Diri</button>
+            </div>
+
+            <select id="sortSelect" class="sort-dropdown">
+                <option value="newest">Urutkan: Terbaru</option>
+                <option value="most-hugged">Pelukan Terbanyak 🤗</option>
+            </select>
+        </div>
+
+        <!-- Stories Feed Grid -->
+        <div class="stories-grid" id="storiesGrid">
+            <!-- Kartu cerita dirender otomatis oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Kindness Reminder Banner -->
+    <section class="kindness-section container">
+        <div class="kindness-card">
+            <div class="kindness-text">
+                <span class="badge-mint">PANDUAN EMPATI</span>
+                <h2>Bagaimana Cara Memberi Nasihat yang Baik di PelukKata?</h2>
+                <p>Setiap penghuni asrama punya perjuangannya masing-masing. Sebelum menulis balasan, yuk pastikan kalimatmu memvalidasi perasaan mereka, bukan menyalahkan atau membandingkan.</p>
+                <div class="kindness-pills">
+                    <span>✅ Validasi perasaannya</span>
+                    <span>✅ Gunakan bahasa lembut</span>
+                    <span>🚫 Hindari menyalahkan</span>
+                </div>
+            </div>
+            <div class="kindness-art">🌻💌🧸</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="#" class="logo">
+                    <span class="logo-bubble">🧸</span>
+                    <span class="logo-text">PelukKata<span class="dot">.</span></span>
+                </a>
+                <p>Ruang aman digital untuk siswa-siswi asrama saling bercerita, menguatkan, dan bertumbuh bersama tanpa rasa takut dihakimi.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Fitur Utama</h4>
+                <ul>
+                    <li><a href="#" onclick="openAuthModal('login'); return false;">Masuk / Daftar Akun</a></li>
+                    <li><a href="#" onclick="openStoryModal(); return false;">Tulis Curhat</a></li>
+                    <li><a href="#dinding-cerita">Dinding Dukungan</a></li>
+                    <li><a href="#" onclick="openGuidelinesModal(); return false;">Aturan Safe Space</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Bantuan Darurat</h4>
+                <ul>
+                    <li>Butuh teman bicara langsung?</li>
+                    <li>Hubungi Guru BK / Pembina Asrama</li>
+                    <li>Layanan SEJIWA: 119 ext 8</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 PelukKata — Ruang Curhat Hangat Siswa-Siswi Asrama. Kamu tidak sendirian 🤍</p>
+        </div>
+    </footer>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
+
+    <!-- Modal Login & Daftar Akun -->
+    <div class="modal" id="authModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeAllModals()"><i data-lucide="x"></i></button>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Masuk (Login)</button>
+                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Daftar Akun</button>
+            </div>
+
+            <!-- Form Login -->
+            <form id="loginForm">
+                <h3>🌈 Masuk ke Akun PelukKata</h3>
+                <p>Masuk untuk menyimpan profil asramamu, memberi pelukan, dan mengirim nasihat hangat.</p>
+                <div class="form-group">
+                    <label>Email atau Nama Panggilan</label>
+                    <input type="text" id="loginIdentifier" required placeholder="Contoh: naura@asrama.id atau Naura">
+                </div>
+                <div class="form-group">
+                    <label>Kata Sandi (Password)</label>
+                    <input type="password" id="loginPassword" required placeholder="Masukkan kata sandi">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Masuk Sekarang ✨</button>
+                <p class="demo-hint">💡 Akun contoh siap pakai: email <code>naura@asrama.id</code> / nama <code>Naura</code> dengan sandi <code>123456</code>, atau buat akun baru di tab <strong>Daftar Akun</strong>.</p>
+            </form>
+
+            <!-- Form Daftar Akun -->
+            <form id="registerForm" style="display: none;">
+                <h3>🎀 Daftar Akun Siswa Asrama</h3>
+                <p>Buat akunmu agar lebih mudah berinteraksi dan memberi dukungan di dinding cerita.</p>
+                <div class="form-group">
+                    <label>Nama Panggilan / Samaran</label>
+                    <input type="text" id="regName" required placeholder="Contoh: Naya / Bintang Asrama">
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="regEmail" required placeholder="nama@email.com">
+                </div>
+                <div class="form-group">
+                    <label>Kelompok / Asrama (Opsional)</label>
+                    <input type="text" id="regDorm" placeholder="Contoh: Asrama Putri Melati">
+                </div>
+                <div class="form-group">
+                    <label>Avatar Favorit</label>
+                    <select id="regAvatar">
+                        <option value="🐻">🐻 Beruang Madu</option>
+                        <option value="🐰">🐰 Kelinci Putih</option>
+                        <option value="🐱">🐱 Kucing Pastel</option>
+                        <option value="🐼">🐼 Panda Gemoy</option>
+                        <option value="🦊">🦊 Rubah Kecil</option>
+                        <option value="🐥">🐥 Anak Ayam</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Kata Sandi (Minimal 6 karakter)</label>
+                    <input type="password" id="regPassword" required minlength="6" placeholder="Buat kata sandi">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Daftar & Masuk Sekarang 🤍</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Tulis Curhat -->
+    <div class="modal" id="storyModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeAllModals()"><i data-lucide="x"></i></button>
+            <div class="modal-header-badge">🔒 Ruang Aman & Nyaman</div>
+            <h3>💌 Tuangkan Ceritamu di Sini</h3>
+            <p>Kamu bisa memakai nama panggilan atau nama samaran agar tetap nyaman bercerita.</p>
+
+            <form id="storyForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Tampilan / Samaran</label>
+                        <input type="text" id="authorAlias" placeholder="Contoh: Kucing Oranye / Anonim">
+                    </div>
+                    <div class="form-group">
+                        <label>Pilih Avatar Lucu</label>
+                        <select id="authorAvatar">
+                            <option value="🐻">🐻 Beruang Madu</option>
+                            <option value="🐰">🐰 Kelinci Putih</option>
+                            <option value="🐱">🐱 Kucing Pastel</option>
+                            <option value="🐼">🐼 Panda Gemoy</option>
+                            <option value="🦊">🦊 Rubah Kecil</option>
+                            <option value="🐥">🐥 Anak Ayam</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Topik Curhat</label>
+                        <select id="storyCategory" required>
+                            <option value="homesick">🏡 Rindu Rumah (Homesick)</option>
+                            <option value="akademik">📚 Tekanan Belajar</option>
+                            <option value="pertemanan">🤝 Pertemanan & Sekamar</option>
+                            <option value="selflove">🌷 Pengembangan Diri</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Perasaan Saat Ini</label>
+                        <input type="text" id="storyMood" value="🥺 Lagi Butuh Teman" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Isi Ceritamu</label>
+                    <textarea id="storyContent" rows="4" required placeholder="Tulis ceritamu dengan bebas di sini..."></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="postAnonymously">
+                    <label for="postAnonymously">Sembunyikan nama akun saya & tampilkan sebagai <strong>Anonim</strong> pada cerita ini</label>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Kirim Cerita ke Dinding ✨</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Baca & Beri Nasihat Tanpa Menghakimi -->
+    <div class="modal" id="adviceModal">
+        <div class="modal-content modal-lg">
+            <button class="close-btn" onclick="closeAllModals()"><i data-lucide="x"></i></button>
+            <div id="selectedStoryDetail">
+                <!-- Detail cerita yang dipilih -->
+            </div>
+
+            <div class="advice-section">
+                <h4>🤍 Kirim Nasihat Hangat (Anti-Menghakimi)</h4>
+                <div class="quick-encouragements">
+                    <button type="button" class="enc-chip" onclick="insertTemplate('Peluk jauh ya! Perasaanmu valid banget kok, pelan-pelan aja 🤗')">🤗 Peluk jauh, perasaanmu valid!</button>
+                    <button type="button" class="enc-chip" onclick="insertTemplate('Kamu sudah berjuang hebat hari ini. Jangan lupa istirahat dan minum air putih ya 🌷')">🌷 Kamu hebat, jangan lupa istirahat</button>
+                    <button type="button" class="enc-chip" onclick="insertTemplate('Aku juga pernah di posisi kamu. Kalau butuh cerita lagi, dinding ini selalu terbuka ✨')">✨ Aku paham rasanya</button>
+                </div>
+
+                <form id="adviceForm">
+                    <div class="form-group">
+                        <input type="text" id="advisorName" placeholder="Nama pemberi nasihat (otomatis terisi jika sudah login)">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="adviceText" rows="3" required placeholder="Tulis kata-kata yang menenangkan, suportif, dan tidak menyalahkan..."></textarea>
+                        <small class="filter-note">🛡️ Dilengkapi filter otomatis untuk mencegah kata-kata kasar atau menghakimi.</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Kirim Dukungan Hangat 💌</button>
+                </form>
+
+                <div class="advice-list-wrapper">
+                    <h4>💬 Balasan & Nasihat Teman Asrama (<span id="adviceCount">0</span>)</h4>
+                    <div class="advice-list" id="adviceList">
+                        <!-- Daftar nasihat dirender JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Aturan Safe Space -->
+    <div class="modal" id="guidelinesModal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeAllModals()"><i data-lucide="x"></i></button>
+            <h3>🛡️ Komitmen Safe Space PelukKata</h3>
+            <p>Agar seluruh siswa-siswi asrama merasa nyaman bercerita, mari jaga aturan ini bersama:</p>
+            <ul class="rules-list">
+                <li><strong>1. Tanpa Menghakimi:</strong> Jangan menyalahkan pencerita (hindari kalimat seperti <em>"salah kamu sendiri"</em> atau <em>"gitu aja lebay"</em>).</li>
+                <li><strong>2. Jaga Privasi:</strong> Dilarang menyebutkan nama asli, nomor kamar, atau membongkar identitas teman asrama.</li>
+                <li><strong>3. Empati Utama:</strong> Dengarkan dulu perasaannya sebelum memberi saran.</li>
+                <li><strong>4. Bahasa Sopan & Lembut:</strong> Sistem akan otomatis menahan komentar yang mengandung kata-kata kasar.</li>
+            </ul>
+            <button class="btn btn-primary btn-block" onclick="closeAllModals()">Saya Setuju & Siap Saling Menguatkan 🤍</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">Pesan terkirim!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
